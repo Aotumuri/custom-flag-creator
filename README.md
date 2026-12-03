@@ -20,5 +20,12 @@ Then open `http://localhost:4173/`.
 
 ## Share links
 
-The current flag state is encoded into the URL hash as a compressed payload when the browser supports
-`CompressionStream`. Browsers without that API fall back to a plain URL-safe JSON payload.
+The flag state is encoded into the URL hash as `#f=<payload>`. The encoder writes whichever of two
+formats is shorter:
+
+- **Compact** (`!` prefix): one token per layer for the part code, colour and optional transform.
+- **Shared colors** (`*` prefix): each custom colour is listed once in a header, and layers refer to it
+  by index. It is used only when that is shorter, so flags with few repeated custom colours keep the
+  compact form.
+
+Links made by earlier versions, including the older JSON payloads, still decode.
