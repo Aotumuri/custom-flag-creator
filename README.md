@@ -28,4 +28,7 @@ formats is shorter:
   by index. It is used only when that is shorter, so flags with few repeated custom colours keep the
   compact form.
 
+Each part is written as one character. Parts added after the single-character codes ran out use an escape
+marker `@` followed by two characters.
+
 Links made by earlier versions, including the older JSON payloads, still decode.
