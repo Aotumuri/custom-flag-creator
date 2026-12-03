@@ -17,7 +17,7 @@ import {
 
 const SHARE_PREFIX = "!";
 
-function colorToToken(color) {
+export function colorToToken(color) {
   const presetCode = getPresetCode(color);
   if (presetCode !== null) {
     return presetCode;
@@ -30,7 +30,7 @@ function colorToToken(color) {
   return `~${bytesToBase64Url(bytes)}`;
 }
 
-function bytesToHexColor(bytes) {
+export function bytesToHexColor(bytes) {
   if (bytes.length !== 3) {
     return null;
   }
@@ -39,7 +39,7 @@ function bytesToHexColor(bytes) {
   return `#${hex}`;
 }
 
-function readColorToken(payload, cursor) {
+export function readColorToken(payload, cursor) {
   const token = payload[cursor];
   if (!token) {
     return null;
@@ -62,7 +62,7 @@ function readColorToken(payload, cursor) {
   return { color, nextCursor: cursor + 5 };
 }
 
-function readTransformToken(payload, cursor) {
+export function readTransformToken(payload, cursor) {
   const marker = payload[cursor];
   if (marker === TRANSFORM_MARKER) {
     const transform = decodeTransformToken(

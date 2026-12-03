@@ -1,6 +1,6 @@
 import { LAYER_TRANSFORM_LIMITS } from "./model.js";
 
-const BASE64URL_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+export const BASE64URL_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
 export const LEGACY_TRANSFORM_MARKER = "-";
 export const LEGACY_TRANSFORM_TOKEN_LENGTH = 4;
