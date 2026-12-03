@@ -1,6 +1,7 @@
 // Encodes and decodes share links that list each custom colour once and refer to it by index.
 import { bytesToBase64Url, base64UrlToBytes } from "./base64url.js";
-import { getAssetByShareCode, getAssetShareCode } from "./catalog.js";
+import { getAssetShareCode } from "./catalog.js";
+import { readAssetToken } from "./share-asset.js";
 import { inflateState, isDefaultLayerTransform } from "./model.js";
 import { getPresetCode } from "./palette.js";
 import {
@@ -115,11 +116,12 @@ export function decodeSharedPaletteState(payload) {
 
     const layers = [];
     while (cursor < payload.length) {
-      const assetId = getAssetByShareCode(payload[cursor])?.id;
-      if (!assetId) {
+      const asset = readAssetToken(payload, cursor);
+      if (!asset) {
         return null;
       }
-      cursor += 1;
+      const assetId = asset.assetId;
+      cursor = asset.nextCursor;
 
       let color;
       if (payload[cursor] === PALETTE_REFERENCE_MARKER) {

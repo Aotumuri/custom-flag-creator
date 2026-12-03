@@ -1,5 +1,6 @@
 import { bytesToBase64Url, base64UrlToBytes } from "./base64url.js";
-import { getAssetByShareCode, getAssetShareCode } from "./catalog.js";
+import { getAssetShareCode } from "./catalog.js";
+import { readAssetToken } from "./share-asset.js";
 import { inflateState, isDefaultLayerTransform } from "./model.js";
 import { getPresetCode, getPresetColor } from "./palette.js";
 import {
@@ -126,11 +127,12 @@ export function decodeCompactState(payload) {
     const layers = [];
     let cursor = baseToken.nextCursor;
     while (cursor < payload.length) {
-      const assetId = getAssetByShareCode(payload[cursor])?.id;
-      if (!assetId) {
+      const asset = readAssetToken(payload, cursor);
+      if (!asset) {
         return null;
       }
-      cursor += 1;
+      const assetId = asset.assetId;
+      cursor = asset.nextCursor;
 
       const colorToken = readColorToken(payload, cursor);
       if (!colorToken) {
