@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 72 72">
+  <defs>
+    <style>
+      .st0 {
+        fill: #e60012;
+      }
+    </style>
+  </defs>
+  <path class="st0" d="M36,6C50,22 64,30 64,44C64,54 56,60 48,60C44,60 40,58 38,56L42,68H30L34,56C32,58 28,60 24,60C16,60 8,54 8,44C8,30 22,22 36,6Z"/>
+</svg>
