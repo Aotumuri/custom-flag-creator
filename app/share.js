@@ -1,6 +1,7 @@
 import { base64UrlToBytes } from "./base64url.js";
 import { inflateState, normalizeState } from "./model.js";
 import { decodeCompactState, encodeCompactState } from "./share-compact.js";
+import { decodeSharedPaletteState, encodeSharedPaletteState } from "./share-palette.js";
 
 const decoder = new TextDecoder();
 
@@ -19,12 +20,29 @@ function buildHashUrl(baseUrl, payload) {
   return nextUrl.toString();
 }
 
+/**
+ * Encodes a flag state into the shortest supported share payload.
+ * @param {object} state - The flag state to encode.
+ * @returns {string} The share payload without the URL hash prefix.
+ */
 export function encodeState(state) {
-  return encodeCompactState(normalizeState(state));
+  const normalized = normalizeState(state);
+  const compact = encodeCompactState(normalized);
+  const shared = encodeSharedPaletteState(normalized);
+  return shared !== null && shared.length < compact.length ? shared : compact;
 }
 
+/**
+ * Decodes any supported share payload, including links made by earlier versions.
+ * @param {string} payload - The share payload without the URL hash prefix.
+ * @returns {object | null} The decoded state, or null when the payload is invalid.
+ */
 export function decodeState(payload) {
-  return decodeCompactState(payload) ?? decodeLegacyState(payload);
+  return (
+    decodeCompactState(payload) ??
+    decodeSharedPaletteState(payload) ??
+    decodeLegacyState(payload)
+  );
 }
 
 export function readStateFromUrl() {
